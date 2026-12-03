@@ -90,28 +90,33 @@ class _LoginScreenState extends State<LoginScreen> {
             child: SizedBox(
               height: 50,
               width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                  backgroundColor: Colors.blue,
-                  foregroundColor: Colors.white,
-                ),
-                onPressed: () async {
-                  final response = await viewmodel.login(
-                    emailController.text,
-                    passwordController.text,
-                  );
-                  if (response == true) {
-                    Fluttertoast.showToast(msg: "Login successful");
-                  } else {
-                    //error message
-                    Fluttertoast.showToast(msg: viewmodel.error.toString());
-                  }
-                },
-                child: Text("Log In"),
-              ),
+              child: viewmodel.loading
+                  ? CircularProgressIndicator()
+                  : ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                        backgroundColor: Colors.blue,
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () async {
+                        final response = await viewmodel.login(
+                          emailController.text,
+                          passwordController.text,
+                        );
+                        if (response == true) {
+                          Fluttertoast.showToast(msg: "Login successful");
+                          //navigate
+                        } else {
+                          //error message
+                          Fluttertoast.showToast(
+                            msg: viewmodel.error.toString(),
+                          );
+                        }
+                      },
+                      child: Text("Log In"),
+                    ),
             ),
           ),
 
