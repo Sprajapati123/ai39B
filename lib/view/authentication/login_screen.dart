@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:ai39b/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -102,12 +103,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     emailController.text,
                     passwordController.text,
                   );
-                  if(response == true){
-                    //navigate to dashboard
-                  }else{
+                  if (response == true) {
+                    Fluttertoast.showToast(msg: "Login successful");
+                  } else {
                     //error message
+                    Fluttertoast.showToast(msg: viewmodel.error.toString());
                   }
-
                 },
                 child: Text("Log In"),
               ),
