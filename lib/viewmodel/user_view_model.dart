@@ -86,6 +86,7 @@ class UserViewModel extends ChangeNotifier {
       setLoading(false);
     }
   }
+
   Future<bool> signOut() async {
     setLoading(true);
     setError(null);
@@ -111,6 +112,64 @@ class UserViewModel extends ChangeNotifier {
     } on Exception catch (e) {
       setError(e.toString());
       return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<bool> editProfile(String id, UserModel model) async {
+    setLoading(true);
+    setError(null);
+    try {
+      await _userRepo.editProfile(id, model);
+
+      return true;
+    } on Exception catch (e) {
+      setError(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<bool> deleteProfile(String id) async {
+    setLoading(true);
+    setError(null);
+    try {
+      await _userRepo.deleteProfile(id);
+
+      return true;
+    } on Exception catch (e) {
+      setError(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<void> getUserById(String id) async {
+    setLoading(true);
+    setError(null);
+    try {
+      final data = await _userRepo.getUserById(id);
+      _users = data;
+    } on Exception catch (e) {
+      setError(e.toString());
+      _users = null;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<void> getAllUser() async {
+    setLoading(true);
+    setError(null);
+    try {
+      final data = await _userRepo.getAllUser();
+      _allusers = data;
+    } on Exception catch (e) {
+      setError(e.toString());
+      _allusers = [];
     } finally {
       setLoading(false);
     }
