@@ -1,4 +1,8 @@
+import 'dart:math';
+
+import 'package:ai39b/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -16,6 +20,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final viewmodel = context.watch<UserViewModel>();
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(backgroundColor: Colors.transparent),
@@ -91,7 +97,16 @@ class _LoginScreenState extends State<LoginScreen> {
                   backgroundColor: Colors.blue,
                   foregroundColor: Colors.white,
                 ),
-                onPressed: () {
+                onPressed: () async {
+                  final response = await viewmodel.login(
+                    emailController.text,
+                    passwordController.text,
+                  );
+                  if(response == true){
+                    //navigate to dashboard
+                  }else{
+                    //error message
+                  }
 
                 },
                 child: Text("Log In"),
@@ -99,7 +114,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
 
-          Text("Dont have an account? Sign up")
+          Text("Dont have an account? Sign up"),
         ],
       ),
     );
