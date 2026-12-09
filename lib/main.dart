@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
         Provider<UserRepo>(create: (_) => UserRepoImpl()),
 
         ChangeNotifierProvider<UserViewModel>(
-          create: (_) => UserViewModel(repo: context.read<UserRepo>()),
+          create: (ctx) => UserViewModel(repo: ctx.read<UserRepo>()),
         ),
 
       ],

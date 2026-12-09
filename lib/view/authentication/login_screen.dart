@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import 'package:ai39b/view/authentication/forget_password_screen.dart';
+import 'package:ai39b/view/authentication/registration_screen.dart';
+import 'package:ai39b/view/dashboard/dashboard_screen.dart';
 import 'package:ai39b/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -81,18 +84,25 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text("Forget Password?", style: TextStyle(color: Colors.grey)),
+                TextButton(
+                  onPressed:(){
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => ForgetPasswordScreen()),
+                    );
+                  },
+                    child: Text("Forget Password?", style: TextStyle(color: Colors.grey))),
               ],
             ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: SizedBox(
-              height: 50,
-              width: double.infinity,
-              child: viewmodel.loading
-                  ? CircularProgressIndicator()
-                  : ElevatedButton(
+            child: viewmodel.loading
+                ? CircularProgressIndicator()
+                : SizedBox(
+                    height: 50,
+                    width: double.infinity,
+                    child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(5),
@@ -107,6 +117,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         );
                         if (response == true) {
                           Fluttertoast.showToast(msg: "Login successful");
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => DashboardScreen(),
+                            ),
+                          );
                           //navigate
                         } else {
                           //error message
@@ -117,10 +133,18 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                       child: Text("Log In"),
                     ),
-            ),
+                  ),
           ),
 
-          Text("Dont have an account? Sign up"),
+          TextButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => RegistrationScreen()),
+              );
+            },
+            child: Text("Dont have an account? Sign up"),
+          ),
         ],
       ),
     );

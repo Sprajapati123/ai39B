@@ -3,14 +3,13 @@ class UserModel {
   String firstName;
   String lastName;
   String email;
-  String? contact;
 
   UserModel({
     required this.id,
     required this.firstName,
     required this.lastName,
     required this.email,
-    this.contact,
+
   });
 
   Map<String, dynamic> toMap() {
@@ -19,7 +18,6 @@ class UserModel {
       'firstName': this.firstName,
       'lastName': this.lastName,
       'email': this.email,
-      'contact': this.contact,
     };
   }
 
@@ -29,7 +27,6 @@ class UserModel {
       firstName: map['firstName'] as String,
       lastName: map['lastName'] as String,
       email: map['email'] as String,
-      contact: map['contact'] as String,
     );
   }
 }
