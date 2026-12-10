@@ -4,6 +4,7 @@ import 'package:ai39b/view/authentication/login_screen.dart';
 import 'package:ai39b/profile_screen.dart';
 import 'package:ai39b/view/authentication/registration_screen.dart';
 import 'package:ai39b/view/dashboard/dashboard_screen.dart';
+import 'package:ai39b/view/splash_screen.dart';
 import 'package:ai39b/viewmodel/user_view_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -53,7 +54,7 @@ class MyApp extends StatelessWidget {
           // tested with just a hot reload.
           colorScheme: .fromSeed(seedColor: Colors.deepPurple),
         ),
-        home: LoginScreen(),
+        home: SplashScreen(),
       ),
     );
   }
