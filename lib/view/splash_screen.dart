@@ -1,7 +1,9 @@
 import 'package:ai39b/view/authentication/login_screen.dart';
+import 'package:ai39b/view/dashboard/dashboard_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -20,9 +22,20 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   navigate() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String? userId = prefs.getString('userId');
+
     await Future.delayed(Duration(seconds: 3), () {
-      Navigator.pushReplacement(
-          context, MaterialPageRoute(builder: (context) => LoginScreen(),));
+      if(userId == null){
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(
+          builder: (context) => LoginScreen(),));
+      }else{
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(
+          builder: (context) => DashboardScreen(),));
+      }
+
     });
   }
 

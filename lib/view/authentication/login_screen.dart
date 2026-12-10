@@ -22,6 +22,13 @@ class _LoginScreenState extends State<LoginScreen> {
 
   bool visibility = true;
 
+  saveUserToLocal(String? uid) async {
+
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    //?? -> if null
+    await prefs.setString('userId', uid ?? "");
+  }
+
   @override
   Widget build(BuildContext context) {
     final viewmodel = context.watch<UserViewModel>();
@@ -85,13 +92,19 @@ class _LoginScreenState extends State<LoginScreen> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TextButton(
-                  onPressed:(){
+                  onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => ForgetPasswordScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => ForgetPasswordScreen(),
+                      ),
                     );
                   },
-                    child: Text("Forget Password?", style: TextStyle(color: Colors.grey))),
+                  child: Text(
+                    "Forget Password?",
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                ),
               ],
             ),
           ),
@@ -116,6 +129,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           passwordController.text,
                         );
                         if (response == true) {
+                          saveUserToLocal(viewmodel.userId);
                           Fluttertoast.showToast(msg: "Login successful");
                           Navigator.push(
                             context,
