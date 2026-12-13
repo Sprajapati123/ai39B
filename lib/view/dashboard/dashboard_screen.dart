@@ -1,6 +1,8 @@
 import 'package:ai39b/profile_screen.dart';
 import 'package:flutter/material.dart';
 
+import 'home_screen.dart';
+
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -25,12 +27,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         controller: controller,
         scrollDirection: Axis.horizontal,
         children: [
-          Container(
-            height: 800,
-            color: Colors.red,
-            width: double.infinity,
-            child: Text("1"),
-          ),
+         HomeScreen(),
           Container(
             height: 800,
             color: Colors.grey,
@@ -57,8 +54,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
         },
         unselectedIconTheme: IconThemeData(color: Colors.grey),
         selectedIconTheme: IconThemeData(color: Colors.black),
-        showSelectedLabels: false,
-        showUnselectedLabels: false,
+        showSelectedLabels: true,
+        showUnselectedLabels: true,
         items: [
           BottomNavigationBarItem(
               icon: Icon(Icons.home),
