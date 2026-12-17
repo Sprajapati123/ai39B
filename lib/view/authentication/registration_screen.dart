@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:ai39b/view/model/user_model.dart';
+import 'package:ai39b/model/user_model.dart';
 import 'package:ai39b/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';

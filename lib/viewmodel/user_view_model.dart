@@ -1,5 +1,5 @@
 import 'package:ai39b/repo/user_repo.dart';
-import 'package:ai39b/view/model/user_model.dart';
+import 'package:ai39b/model/user_model.dart';
 import 'package:flutter/material.dart';
 
 class UserViewModel extends ChangeNotifier {

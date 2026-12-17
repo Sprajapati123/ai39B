@@ -1,5 +1,5 @@
 import 'package:ai39b/repo/user_repo.dart';
-import 'package:ai39b/view/model/user_model.dart';
+import 'package:ai39b/model/user_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -80,3 +80,4 @@ class UserRepoImpl implements UserRepo {
     return userId;
   }
 }
+

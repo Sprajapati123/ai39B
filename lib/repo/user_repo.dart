@@ -1,4 +1,4 @@
-import 'package:ai39b/view/model/user_model.dart';
+import 'package:ai39b/model/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 abstract class UserRepo {

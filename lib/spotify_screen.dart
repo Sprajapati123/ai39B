@@ -14,8 +14,13 @@ class _SpotifyScreenState extends State<SpotifyScreen> {
       backgroundColor: Colors.black,
       appBar: AppBar(),
       body: Column(
-        children: [],
+        children: [
+
+        ],
       ),
     );
   }
 }
+
+
+

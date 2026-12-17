@@ -1,4 +1,5 @@
 import 'package:ai39b/profile_screen.dart';
+import 'package:ai39b/view/add_product_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'home_screen.dart';
@@ -18,6 +19,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     PageController controller = PageController();
 
     return Scaffold(
+      floatingActionButton: FloatingActionButton(onPressed: (){
+
+        Navigator.push(context,MaterialPageRoute(builder: (context) => AddProductScreen(),));
+      },child: Icon(Icons.add),),
       // appBar: AppBar(),
       body: PageView(
         onPageChanged: (index){setState(() {

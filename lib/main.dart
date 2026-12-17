@@ -1,3 +1,5 @@
+import 'package:ai39b/repo/product_repo.dart';
+import 'package:ai39b/repo/product_repo_impl.dart';
 import 'package:ai39b/repo/user_repo.dart';
 import 'package:ai39b/repo/user_repo_impl.dart';
 import 'package:ai39b/view/authentication/login_screen.dart';
@@ -5,6 +7,7 @@ import 'package:ai39b/profile_screen.dart';
 import 'package:ai39b/view/authentication/registration_screen.dart';
 import 'package:ai39b/view/dashboard/dashboard_screen.dart';
 import 'package:ai39b/view/splash_screen.dart';
+import 'package:ai39b/viewmodel/product_view_model.dart';
 import 'package:ai39b/viewmodel/user_view_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -32,6 +35,14 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider<UserViewModel>(
           create: (context) => UserViewModel(repo: context.read<UserRepo>()),
         ),
+
+        Provider<ProductRepo>(create: (_) => ProductRepoImpl()),
+
+        ChangeNotifierProvider<ProductViewModel>(
+          create: (context) =>
+              ProductViewModel(productRepo: context.read<ProductRepo>()),
+        ),
+
 
       ],
       child: MaterialApp(
