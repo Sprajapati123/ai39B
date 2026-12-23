@@ -50,6 +50,8 @@ class _AddProductScreenState extends State<AddProductScreen> {
           ? CircularProgressIndicator()
           : Column(
               children: [
+
+                
                 TextFormField(
                   controller: nameController,
                   keyboardType: TextInputType.emailAddress,

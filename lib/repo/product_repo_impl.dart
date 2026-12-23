@@ -6,11 +6,19 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class ProductRepoImpl implements ProductRepo {
-  final FirebaseFirestore firestore = FirebaseFirestore.instance;
+  final FirebaseFirestore firestore;
+
+  ProductRepoImpl({FirebaseFirestore ? db})
+      : firestore = db ?? FirebaseFirestore.instance;
+
+  // final FirebaseFirestore firestore = FirebaseFirestore.instance;
 
   @override
   Future<void> addProduct(ProductModel model) async {
-    final id = firestore.collection("product").doc().id;
+    final id = firestore
+        .collection("product")
+        .doc()
+        .id;
     model.id = id;
     return await firestore.collection("product").doc(id).set(model.toMap());
   }

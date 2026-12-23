@@ -15,4 +15,6 @@ abstract class UserRepo {
   Future<void> deleteProfile(String id);
   Future<UserModel> getUserById(String id);
   Future<List<UserModel>> getAllUser();
+
+
 }
