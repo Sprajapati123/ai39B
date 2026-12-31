@@ -4,8 +4,17 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class UserRepoImpl implements UserRepo {
-  final FirebaseAuth auth = FirebaseAuth.instance;
-  final FirebaseFirestore firestore = FirebaseFirestore.instance;
+  final FirebaseAuth auth;
+  final FirebaseFirestore firestore;
+
+  UserRepoImpl({FirebaseAuth ? params1,
+    FirebaseFirestore ? params2})
+      :
+        auth = params1 ?? FirebaseAuth.instance,
+        firestore = params2 ?? FirebaseFirestore.instance;
+
+  // final FirebaseAuth auth = FirebaseAuth.instance;
+  // final FirebaseFirestore firestore = FirebaseFirestore.instance;
 
   @override
   Future<void> addUser(String id, UserModel model) {
